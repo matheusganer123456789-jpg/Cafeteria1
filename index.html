@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grão & Afeto — Cafeteria em Curitiba</title>
+<meta name="description" content="Cafés artesanais, doces fresquinhos e um cantinho acolhedor no Centro de Curitiba. Veja o cardápio, os horários e venha tomar um café.">
+<meta name="theme-color" content="#3b2418">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Grão & Afeto — Cafeteria em Curitiba">
+<meta property="og:description" content="Cafés artesanais, doces fresquinhos e um cantinho para desacelerar.">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%233b2418'/><text x='50' y='68' font-size='56' text-anchor='middle'>☕</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "name": "Grão & Afeto",
+  "servesCuisine": "Café, doces e salgados",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rua das Flores, 120",
+    "addressLocality": "Curitiba",
+    "addressRegion": "PR",
+    "addressCountry": "BR"
+  },
+  "openingHoursSpecification": [
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"19:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"18:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"09:00","closes":"14:00"}
+  ]
+}
+</script>
+
+<style>
+:root{
+  --espresso:#2b1a11;
+  --brown:#3b2418;
+  --caramel:#b9722f;
+  --caramel-dark:#97581c;
+  --cream:#faf3e8;
+  --paper:#fffaf2;
+  --sand:#ecdcc4;
+  --ink:#2b1a11;
+  --muted:#6f5a4b;
+  --radius:20px;
+  --shadow:0 12px 32px rgba(43,26,17,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  font-family:"DM Sans",system-ui,sans-serif;
+  background:var(--cream);color:var(--ink);
+  line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.12;font-weight:700}
+.container{width:min(1120px,100% - 40px);margin-inline:auto}
+.eyebrow{
+  font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--caramel-dark);display:block;margin-bottom:12px;
+}
+section{padding:96px 0}
+.section-head{max-width:620px;margin-bottom:44px}
+.section-head h2{font-size:clamp(2rem,4.5vw,3rem)}
+.section-head p{color:var(--muted);margin-top:14px;font-size:1.05rem}
+
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 26px;border-radius:999px;font-weight:700;font-size:.98rem;
+  text-decoration:none;border:2px solid transparent;cursor:pointer;
+  transition:transform .2s,background .2s,box-shadow .2s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--caramel);color:#fff;box-shadow:0 8px 20px rgba(185,114,47,.35)}
+.btn-primary:hover{background:var(--caramel-dark)}
+.btn-ghost{border-color:rgba(250,243,232,.5);color:var(--cream)}
+.btn-ghost:hover{background:rgba(250,243,232,.12)}
+.btn-dark{background:var(--brown);color:var(--cream)}
+.btn-dark:hover{background:var(--espresso)}
+:focus-visible{outline:3px solid var(--caramel);outline-offset:3px;border-radius:6px}
+
+/* Header */
+header{
+  position:fixed;inset:0 0 auto 0;z-index:50;
+  transition:background .3s,box-shadow .3s,padding .3s;
+  padding:18px 0;
+}
+header.scrolled{
+  background:rgba(43,26,17,.96);backdrop-filter:blur(8px);
+  box-shadow:0 4px 20px rgba(0,0,0,.2);padding:10px 0;
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{
+  font-family:"Fraunces",serif;font-weight:700;font-size:1.45rem;
+  color:var(--cream);text-decoration:none;display:flex;align-items:center;gap:8px;
+}
+.logo span{color:var(--caramel)}
+.nav-links{display:flex;align-items:center;gap:30px;list-style:none}
+.nav-links a{color:var(--cream);text-decoration:none;font-weight:500;font-size:.95rem;opacity:.9}
+.nav-links a:hover{opacity:1;color:#f0b36b}
+.nav-links .btn{padding:10px 20px;font-size:.9rem;color:#fff;opacity:1}
+.menu-toggle{
+  display:none;background:none;border:0;color:var(--cream);cursor:pointer;
+  width:44px;height:44px;border-radius:10px;
+}
+.menu-toggle svg{margin:auto}
+
+/* Hero */
+.hero{
+  background:
+    radial-gradient(900px 500px at 85% 20%,rgba(185,114,47,.35),transparent 60%),
+    linear-gradient(160deg,var(--espresso),var(--brown) 60%,#4d2f1e);
+  color:var(--cream);padding:170px 0 110px;position:relative;overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.hero .eyebrow{color:#f0b36b}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);margin-bottom:22px}
+.hero h1 em{color:#f0b36b;font-style:italic;font-weight:500}
+.hero p.lead{font-size:1.15rem;max-width:520px;opacity:.9;margin-bottom:34px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:38px}
+.status{
+  display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:999px;
+  background:rgba(250,243,232,.1);font-size:.9rem;font-weight:500;
+}
+.dot{width:10px;height:10px;border-radius:50%;background:#9aa;flex:none}
+.status.open .dot{background:#5fd38d;box-shadow:0 0 0 4px rgba(95,211,141,.25)}
+.status.closed .dot{background:#e07a5f}
+.hero-art{display:flex;justify-content:center}
+.cup-wrap{position:relative;width:min(380px,80vw)}
+.cup-wrap::before{
+  content:"";position:absolute;inset:6% 4% 0;border-radius:50%;
+  background:radial-gradient(circle,rgba(240,179,107,.35),transparent 68%);
+}
+.steam path{
+  stroke:#f0d9b5;stroke-width:5;stroke-linecap:round;fill:none;opacity:0;
+  animation:steam 3.2s ease-in-out infinite;
+}
+.steam path:nth-child(2){animation-delay:.8s}
+.steam path:nth-child(3){animation-delay:1.6s}
+@keyframes steam{
+  0%{opacity:0;transform:translateY(14px)}
+  40%{opacity:.7}
+  100%{opacity:0;transform:translateY(-22px)}
+}
+
+/* Faixa de diferenciais */
+.strip{background:var(--sand);padding:30px 0}
+.strip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.strip-item strong{display:block;font-family:"Fraunces",serif;font-size:1.15rem}
+.strip-item span{color:var(--muted);font-size:.9rem}
+
+/* Cardápio */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.tab{
+  padding:10px 22px;border-radius:999px;border:2px solid var(--sand);
+  background:transparent;font:inherit;font-weight:700;font-size:.92rem;
+  color:var(--muted);cursor:pointer;transition:all .2s;
+}
+.tab:hover{border-color:var(--caramel);color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--brown);border-color:var(--brown);color:var(--cream)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{
+  background:var(--paper);border-radius:var(--radius);padding:28px 24px;
+  box-shadow:var(--shadow);border:1px solid rgba(185,114,47,.12);
+  transition:transform .25s,box-shadow .25s;position:relative;
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(43,26,17,.18)}
+.card .emoji{
+  width:60px;height:60px;border-radius:18px;background:var(--sand);
+  display:grid;place-items:center;font-size:1.9rem;margin-bottom:18px;
+}
+.card h3{font-size:1.3rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.95rem;min-height:3.2em}
+.card .price{
+  margin-top:18px;font-family:"Fraunces",serif;font-weight:700;
+  font-size:1.35rem;color:var(--caramel-dark);
+}
+.tag{
+  position:absolute;top:18px;right:18px;background:var(--caramel);color:#fff;
+  font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:4px 10px;border-radius:999px;
+}
+.card[hidden]{display:none}
+.menu-note{margin-top:28px;color:var(--muted);font-size:.88rem}
+
+/* História */
+.story{background:var(--paper)}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.story h2{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:20px}
+.story p{color:var(--muted);margin-bottom:16px;font-size:1.05rem}
+blockquote{
+  margin-top:26px;padding:6px 0 6px 22px;border-left:4px solid var(--caramel);
+  font-family:"Fraunces",serif;font-style:italic;font-size:1.3rem;color:var(--brown);
+}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.value{
+  background:var(--cream);border-radius:var(--radius);padding:26px 22px;
+  border:1px solid rgba(185,114,47,.15);
+}
+.value:nth-child(2){transform:translateY(22px)}
+.value:nth-child(4){transform:translateY(22px)}
+.value .ico{font-size:1.8rem;margin-bottom:10px}
+.value h3{font-size:1.1rem;margin-bottom:6px}
+.value p{font-size:.9rem;margin:0}
+
+/* Visite */
+.visit-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:stretch}
+.info{display:flex;flex-direction:column;gap:22px}
+.info-box{
+  background:var(--paper);border-radius:var(--radius);padding:28px;
+  box-shadow:var(--shadow);border:1px solid rgba(185,114,47,.12);
+}
+.info-box h3{font-size:1.25rem;margin-bottom:12px}
+.hours{list-style:none}
+.hours li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--sand);font-size:.98rem}
+.hours li:last-child{border:0}
+.hours li.today{font-weight:700;color:var(--caramel-dark)}
+.info-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.map{
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+  min-height:420px;background:var(--sand);
+}
+.map iframe{width:100%;height:100%;min-height:420px;border:0}
+
+/* CTA */
+.cta{
+  background:linear-gradient(160deg,var(--brown),var(--espresso));
+  color:var(--cream);text-align:center;padding:80px 0;
+}
+.cta h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:14px}
+.cta p{opacity:.85;max-width:520px;margin:0 auto 28px}
+
+footer{background:var(--espresso);color:rgba(250,243,232,.7);padding:34px 0;font-size:.9rem}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* Animação de entrada */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  section{padding:72px 0}
+  .hero{padding:140px 0 80px}
+  .hero-grid,.story-grid,.visit-grid{grid-template-columns:1fr}
+  .hero-art{order:-1}
+  .cup-wrap{width:min(240px,60vw)}
+  .strip-grid{grid-template-columns:1fr 1fr}
+  .values{margin-top:10px}
+  .menu-toggle{display:flex}
+  .nav-links{
+    position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;
+    background:var(--espresso);padding:10px 20px 22px;
+    transform:translateY(-12px);opacity:0;pointer-events:none;transition:all .25s;
+  }
+  .nav-links.open{transform:none;opacity:1;pointer-events:auto}
+  .nav-links li{width:100%}
+  .nav-links a{display:block;padding:14px 0;border-bottom:1px solid rgba(250,243,232,.1)}
+  .nav-links .btn{margin-top:14px;justify-content:center;border:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="container nav">
+    <a href="#top" class="logo" aria-label="Grão & Afeto — início">☕ Grão <span>&</span> Afeto</a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#menu">Cardápio</a></li>
+      <li><a href="#historia">Nossa história</a></li>
+      <li><a href="#visite">Visite-nos</a></li>
+      <li><a class="btn btn-primary" href="#visite">Como chegar</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" style="padding-bottom:110px">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Café • Conversa • Afeto</span>
+        <h1>Seu momento merece um <em>café especial.</em></h1>
+        <p class="lead">Cafés artesanais, doces fresquinhos e aquele cantinho perfeito para desacelerar, bem no coração de Curitiba.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#menu">Ver cardápio</a>
+          <a class="btn btn-ghost" href="#visite">Onde estamos</a>
+        </div>
+        <div class="status" id="status" aria-live="polite"><span class="dot"></span><span id="status-text">Verificando horário…</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="cup-wrap">
+          <svg viewBox="0 0 400 380" xmlns="http://www.w3.org/2000/svg" style="position:relative">
+            <g class="steam"><path d="M150 110c-20-24 20-38 0-62"/><path d="M200 110c-20-24 20-38 0-62"/><path d="M250 110c-20-24 20-38 0-62"/></g>
+            <ellipse cx="200" cy="335" rx="165" ry="26" fill="#1e110a" opacity=".55"/>
+            <ellipse cx="200" cy="318" rx="150" ry="24" fill="#ecdcc4"/>
+            <ellipse cx="200" cy="312" rx="132" ry="18" fill="#faf3e8"/>
+            <path d="M90 150h220v70a110 100 0 0 1-220 0z" fill="#faf3e8"/>
+            <path d="M310 170h14a40 40 0 0 1 0 80h-26" fill="none" stroke="#faf3e8" stroke-width="18" stroke-linecap="round"/>
+            <ellipse cx="200" cy="150" rx="110" ry="24" fill="#ecdcc4"/>
+            <ellipse cx="200" cy="152" rx="96" ry="17" fill="#6b3a1f"/>
+            <path d="M200 144c-10 0-16 5-16 10s7 8 16 8 16-4 16-8-6-10-16-10z" fill="#d9a066" opacity=".75"/>
+            <path d="M118 200c4 52 30 84 82 90" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".5"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAIXA -->
+  <div class="strip">
+    <div class="container strip-grid">
+      <div class="strip-item"><strong>Torra artesanal</strong><span>grãos selecionados</span></div>
+      <div class="strip-item"><strong>Feito na hora</strong><span>do espresso ao bolo</span></div>
+      <div class="strip-item"><strong>Ambiente aconchegante</strong><span>para estudar ou conversar</span></div>
+      <div class="strip-item"><strong>Todos os dias</strong><span>de segunda a domingo</span></div>
+    </div>
+  </div>
+
+  <!-- CARDÁPIO -->
+  <section id="menu">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Cardápio</span>
+        <h2>Favoritos da casa</h2>
+        <p>Escolha uma categoria e descubra o que está saindo do balcão hoje.</p>
+      </div>
+
+      <div class="tabs reveal" role="tablist" aria-label="Categorias do cardápio">
+        <button class="tab" role="tab" aria-selected="true" data-cat="all">Todos</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="cafe">Cafés</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="doce">Doces</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="salgado">Salgados</button>
+      </div>
+
+      <div class="menu-grid">
+        <article class="card reveal" data-cat="cafe"><span class="tag">Clássico</span><div class="emoji">☕</div><h3>Espresso</h3><p>Café intenso, cremoso e preparado na hora.</p><div class="price">R$ 7,90</div></article>
+        <article class="card reveal" data-cat="cafe"><div class="emoji">🥛</div><h3>Latte</h3><p>Espresso com leite vaporizado e espuma delicada.</p><div class="price">R$ 13,90</div></article>
+        <article class="card reveal" data-cat="cafe"><div class="emoji">🧋</div><h3>Cappuccino</h3><p>Espresso, leite cremoso e uma pitada de canela.</p><div class="price">R$ 14,90</div></article>
+        <article class="card reveal" data-cat="cafe"><div class="emoji">🧊</div><h3>Café gelado</h3><p>Espresso sobre gelo, leve e refrescante.</p><div class="price">R$ 12,90</div></article>
+        <article class="card reveal" data-cat="doce"><span class="tag">Do dia</span><div class="emoji">🍰</div><h3>Bolo da casa</h3><p>Uma fatia macia com sabor que muda conforme o dia.</p><div class="price">R$ 14,90</div></article>
+        <article class="card reveal" data-cat="doce"><div class="emoji">🍪</div><h3>Cookie artesanal</h3><p>Crocante por fora, macio por dentro, com gotas de chocolate.</p><div class="price">R$ 9,90</div></article>
+        <article class="card reveal" data-cat="salgado"><div class="emoji">🥐</div><h3>Croissant</h3><p>Massa leve e dourada, perfeito para o café.</p><div class="price">R$ 12,90</div></article>
+        <article class="card reveal" data-cat="salgado"><div class="emoji">🥪</div><h3>Pão na chapa</h3><p>Pão fresquinho com manteiga, dourado na chapa.</p><div class="price">R$ 10,90</div></article>
+      </div>
+      <p class="menu-note">Valores sujeitos a alteração. Pergunte no balcão sobre as opções do dia.</p>
+    </div>
+  </section>
+
+  <!-- HISTÓRIA -->
+  <section class="story" id="historia">
+    <div class="container story-grid">
+      <div class="reveal">
+        <span class="eyebrow">Nossa história</span>
+        <h2>Feito para ficar mais um pouco.</h2>
+        <p>O Grão & Afeto nasceu da vontade de ter uma cafeteria de bairro onde o café é apenas o começo. O espaço combina madeira, aroma de torra fresca e mesas confortáveis para encontros, estudos ou uma pausa no meio do dia.</p>
+        <p>Aqui ninguém tem pressa: a gente cuida de cada xícara como se fosse para um amigo.</p>
+        <blockquote>“Aqui, cada xícara é um convite para desacelerar.”</blockquote>
+      </div>
+      <div class="values reveal">
+        <div class="value"><div class="ico">🌱</div><h3>Grãos selecionados</h3><p>Café de qualidade, torrado com cuidado.</p></div>
+        <div class="value"><div class="ico">🤍</div><h3>Atendimento caloroso</h3><p>Você é recebido como em casa.</p></div>
+        <div class="value"><div class="ico">🪵</div><h3>Ambiente acolhedor</h3><p>Madeira, luz suave e bons aromas.</p></div>
+        <div class="value"><div class="ico">🍞</div><h3>Sempre fresquinho</h3><p>Doces e salgados feitos todos os dias.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISITE -->
+  <section id="visite">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Vem tomar um café</span>
+        <h2>Visite-nos</h2>
+      </div>
+      <div class="visit-grid">
+        <div class="info reveal">
+          <div class="info-box">
+            <h3>📍 Endereço</h3>
+            <p>Rua das Flores, 120<br>Centro — Curitiba, PR</p>
+            <div class="info-actions">
+              <a class="btn btn-dark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Rua+das+Flores+120+Centro+Curitiba+PR">Abrir no Google Maps</a>
+            </div>
+          </div>
+          <div class="info-box">
+            <h3>🕐 Horários</h3>
+            <ul class="hours" id="hours">
+              <li data-days="1,2,3,4,5"><span>Segunda a sexta</span><span>08h às 19h</span></li>
+              <li data-days="6"><span>Sábado</span><span>09h às 18h</span></li>
+              <li data-days="0"><span>Domingo</span><span>09h às 14h</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="map reveal">
+          <iframe title="Mapa da localização da cafeteria" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Rua+das+Flores+120+Centro+Curitiba+PR&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container reveal">
+      <h2>Te esperamos para um café.</h2>
+      <p>Traga um livro, o notebook ou boas companhias. A mesa já está pronta.</p>
+      <a class="btn btn-primary" href="#visite">Ver como chegar</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container foot">
+    <span>© 2026 Grão & Afeto · Rua das Flores, 120 — Curitiba, PR</span>
+    <a href="#top">Voltar ao topo ↑</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Header com fundo ao rolar
+  var header=document.querySelector("header");
+  function onScroll(){header.classList.toggle("scrolled",window.scrollY>30)}
+  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+  // Menu mobile
+  var toggle=document.querySelector(".menu-toggle"),links=document.getElementById("nav-links");
+  toggle.addEventListener("click",function(){
+    var open=links.classList.toggle("open");
+    toggle.setAttribute("aria-expanded",open);
+  });
+  links.addEventListener("click",function(e){
+    if(e.target.tagName==="A"){links.classList.remove("open");toggle.setAttribute("aria-expanded","false")}
+  });
+
+  // Filtro do cardápio
+  var tabs=document.querySelectorAll(".tab"),cards=document.querySelectorAll(".card");
+  tabs.forEach(function(tab){
+    tab.addEventListener("click",function(){
+      tabs.forEach(function(t){t.setAttribute("aria-selected",t===tab)});
+      var cat=tab.dataset.cat;
+      cards.forEach(function(c){c.hidden=!(cat==="all"||c.dataset.cat===cat)});
+    });
+  });
+
+  // Animação de entrada
+  var items=document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}});
+    },{threshold:.12});
+    items.forEach(function(el){io.observe(el)});
+  }else{items.forEach(function(el){el.classList.add("in")})}
+
+  // Aberto agora (fuso de Curitiba) + destaque do dia
+  var schedule={0:[9,14],1:[8,19],2:[8,19],3:[8,19],4:[8,19],5:[8,19],6:[9,18]};
+  var parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
+  var map={};parts.forEach(function(p){map[p.type]=p.value});
+  var dayIdx={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[map.weekday];
+  var hour=(parseInt(map.hour,10)%24)+parseInt(map.minute,10)/60;
+  var range=schedule[dayIdx];
+  var isOpen=hour>=range[0]&&hour<range[1];
+  var status=document.getElementById("status"),text=document.getElementById("status-text");
+  status.classList.add(isOpen?"open":"closed");
+  text.textContent=isOpen?"Aberto agora · fecha às "+range[1]+"h":"Fechado agora · confira os horários";
+  document.querySelectorAll("#hours li").forEach(function(li){
+    if(li.dataset.days.split(",").indexOf(String(dayIdx))>-1)li.classList.add("today");
+  });
+})();
+</script>
+</body>
+</html>
